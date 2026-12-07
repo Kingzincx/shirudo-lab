@@ -1,0 +1,5 @@
+# Copia para C:\Users\<o-teu-utilizador>\.wslconfig e corre `wsl --shutdown`.
+# Ajusta à RAM do teu PC: deixa pelo menos 4 GB para o Windows.
+[wsl2]
+memory=10GB
+nestedVirtualization=true

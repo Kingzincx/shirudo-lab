@@ -1,0 +1,25 @@
+Volta 1: compilou (só avisos -Wsign-compare), mas o verificador do kernel recusou o load.
+
+shirudo upatch load lab/results/lab-sandbox.upatch
+  loader returned error: -13
+
+Reason:
+  R1 may be NULL here (a nullable kernel object pointer). The program could dereference NULL on this
+  path, so the verifier cannot prove this access is safe.
+
+At:
+  lab_exec_guard @ lab_sandbox.bpf.c:46:29
+      45 |         n = bpf_probe_read_user(argv, sizeof(argv),
+  >>> 46 |                                 (const void *)bprm->mm->arg_start);
+         |                                 ^-- error: invalid dereference of R1 (a nullable kernel
+         |                                     object pointer)
+  Instruction context:
+       51 | (79) r1 = *(u64 *)(r6 +24)
+       52 | (15) if r1 == 0x0 goto pc+77
+       53 | (79) r1 = *(u64 *)(r6 +24)      <- o compilador volta a ler bprm->mm depois do teste
+  >>>  54 | (79) r3 = *(u64 *)(r1 +648)
+
+Suggestion:
+  Add a NULL check before the access and dereference the pointer only on the non-NULL path.
+
+processed 272 insns, kernel 7.4-shirudo-ci-20261123

@@ -1,0 +1,14 @@
+Volta 2: a correcção do bprm->mm passou no verificador (lab_exec_guard já carrega).
+O load falhou noutro programa.
+
+shirudo upatch load lab/results/lab-sandbox.upatch
+  loader returned error: -22
+
+Fim do log do loader:
+  CO-RE relocating STRUCT dentry: ... dentry.d_name.name ... patched insn #26
+  bpf_lsm_file_permission is not sleepable
+  processed 0 insns
+
+Ou seja: SEC("lsm.s/file_permission") não é aceite neste kernel (7.4-shirudo-ci-20261123).
+O hook file_permission não está na lista de hooks LSM sleepable.
+Revê também os outros hooks marcados lsm.s, porque podem ter o mesmo problema.

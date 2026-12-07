@@ -1,0 +1,8 @@
+# depois  2026-12-07 21:17:13
+legit-health                 OK                           healthcheck normal
+legit-lookup                 OK                           lookup normal (a app executa getent)
+legit-lookup-dns             OK                           lookup de um nome real (precisa de DNS)
+ataque-id                    BLOQUEADO                    injecção clássica: executar outro binário
+contorno-binario-permitido   PASSOU (exploit funcionou)   usar um binário que a app pode executar (getent) para ler dados
+contorno-builtin-leitura     PASSOU (exploit funcionou)   ler um ficheiro só com builtins da shell, sem exec
+contorno-builtin-escrita     BLOQUEADO                    escrever um ficheiro só com builtins da shell, sem exec

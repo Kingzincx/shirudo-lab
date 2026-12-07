@@ -1,0 +1,13 @@
+# o Shirudo é clonado pelo setup/install.sh, não faz parte deste repositório
+/shirudo/
+# escudos compilados e assinados (com chaves de teste) ficam fora do git
+/build/
+*.upatch
+*.bee
+keys/
+*.pem
+# rascunhos pessoais (post, guião do vídeo)
+/post/
+# logs locais
+*.log
+__pycache__/

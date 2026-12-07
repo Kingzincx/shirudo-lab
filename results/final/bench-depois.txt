@@ -1,0 +1,2 @@
+depois  /health                     0.37 ms/pedido  (n=300)
+depois  /lookup?host=localhost      2.22 ms/pedido  (n=300)

@@ -1,0 +1,7 @@
+# depois  2026-12-07 21:07:22
+legit-health                 OK                           healthcheck normal
+legit-lookup                 OK                           lookup normal (a app executa getent)
+ataque-id                    PASSOU (exploit funcionou)   injecção clássica: executar outro binário
+contorno-binario-permitido   PASSOU (exploit funcionou)   usar um binário que a app pode executar (getent) para ler dados
+contorno-builtin-leitura     PASSOU (exploit funcionou)   ler um ficheiro só com builtins da shell, sem exec
+contorno-builtin-escrita     PASSOU (exploit funcionou)   escrever um ficheiro só com builtins da shell, sem exec

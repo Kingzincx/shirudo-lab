@@ -1,0 +1,24 @@
+Volta 3: o escudo passou no verificador e CARREGOU (17 programas, medido no TPM).
+Mas não bloqueou nada.
+
+Como foi testado (na VM, kernel 7.4-shirudo-ci-20261123):
+  1. shirudo upatch load lab/results/lab-sandbox.upatch      -> ok
+  2. só DEPOIS do load, a app foi arrancada assim, em /workspace/shirudo/lab:
+       runuser -u ubuntu -- setsid python3 target/app.py
+     ps mostra:  ubuntu  8751  python3 target/app.py
+  3. python3 scripts/verify.py depois
+
+Resultado:
+  legit-health                 OK
+  legit-lookup                 OK
+  ataque-id                    PASSOU (exploit funcionou)
+  contorno-binario-permitido   PASSOU (exploit funcionou)
+  contorno-builtin-leitura     PASSOU (exploit funcionou)
+  contorno-builtin-escrita     PASSOU (exploit funcionou)
+
+O ataque "; id" executou /usr/bin/id, que não está na lista permitida.
+Ou seja, a app nunca ficou marcada em protected_tasks: o escudo está carregado
+mas não reconhece o processo alvo. Descobre porquê e corrige.
+
+Desempenho (300 pedidos): /health 0.37 -> 0.39 ms, /lookup 2.81 -> 2.18 ms
+(sem diferença relevante, o que bate certo com o escudo nunca actuar).
